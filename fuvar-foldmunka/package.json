@@ -1,0 +1,17 @@
+{
+  "name": "nemeth-viktor-weboldal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Németh Viktor E.V. – fuvarozás és gépi földmunka (statikus weboldal, Cloudflare Pages)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:prod": "node scripts/build.mjs --prod",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/"
+  }
+}

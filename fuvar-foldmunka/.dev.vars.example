@@ -1,0 +1,16 @@
+# Helyi próbához: másold le ezt a fájlt `.dev.vars` néven, és töltsd ki.
+# A `.dev.vars` titkos, a .gitignore kizárja – soha ne töltsd fel a tárolóba.
+#
+# Amíg nincs itt kulcs, az `npm run dev` próbaüzemben fut: az űrlap működik,
+# de levél nem megy ki.
+
+# A Resend API-kulcsa (resend.com → API Keys). Teszthez elég a „Sending access” jog.
+RESEND_API_KEY=
+
+# Amíg a saját domain nincs hitelesítve a Resendben, csak a Resend tesztfeladójával
+# lehet küldeni, és csak a Resend-fiók saját e-mail-címére:
+# MAIL_FROM=Németh Viktor E.V. <onboarding@resend.dev>
+# MAIL_TO=a-resend-fiokod-cime@pelda.hu
+
+# Próbaüzem kulccsal együtt is kérhető (nem küld levelet):
+# EMAIL_DRY_RUN=1

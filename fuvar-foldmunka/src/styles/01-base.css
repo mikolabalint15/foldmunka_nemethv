@@ -1,0 +1,503 @@
+/* ==========================================================================
+   01 – Alapok: betűtípusok, színek és méretek (design tokenek), tipográfia
+   Arculat: „Antracit és sárga” (3. logóváltozat) – Big Shoulders + Inter
+   Felépítés: törtfehér alap, teljes szélességű sötét / fehér / sárga sávok,
+   egyenes sarkok, visszafogott betűméretek.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("/assets/fonts/big-shoulders.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Színek */
+  --ink: #1b1d1f; /* antracit – sötét felületek, szöveg */
+  --graphite: #2d3035; /* másodlagos sötét */
+  --coal: #141517; /* a legsötétebb felület (lábléc) */
+  --yellow: #ffc20e; /* munkagépsárga – gombok, kiemelések */
+  --yellow-soft: #ffd24a;
+  --paper: #f4f2ed; /* az oldal törtfehér alapja */
+  --paper-2: #e9e6de;
+  --white: #fff;
+  --muted: #5b5f66; /* kísérőszöveg világos háttéren */
+  --on-dark-muted: #b9bcc2; /* kísérőszöveg sötét háttéren */
+  --line: rgba(27, 29, 31, 0.12);
+  --line-strong: rgba(27, 29, 31, 0.28);
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --danger: #b3261e;
+  --ok: #1d7a46;
+
+  /* Betűk */
+  --font-display: "Big Shoulders", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Betűméretek */
+  --fs-xs: 0.8125rem; /* 13 px – a legkisebb használt méret */
+  --fs-sm: 0.875rem; /* 14 px */
+  --fs-base: 1rem; /* 16 px */
+  --fs-lg: clamp(1.0625rem, 1.02rem + 0.22vw, 1.1875rem); /* bevezető szöveg */
+  --fs-label: 0.9375rem; /* csupa nagybetűs feliratok (gomb, menü) */
+  --fs-h3: clamp(1.25rem, 1.18rem + 0.3vw, 1.4375rem);
+  --fs-h2: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+
+  /* Formák, térközök */
+  --r-sm: 2px; /* egyenes, épp csak megtört sarkok mindenhol */
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-xl: 0px;
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section: clamp(4rem, 7.5vw, 6.75rem);
+  --bar-h: 64px; /* a rögzített fejléc magassága */
+  --header-h: var(--bar-h);
+
+  --shadow-md: 0 18px 40px -20px rgba(27, 29, 31, 0.35);
+  --shadow-lg: 0 30px 70px -28px rgba(27, 29, 31, 0.5);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  interpolate-size: allow-keywords;
+}
+@media (min-width: 1160px) {
+  :root {
+    --bar-h: 76px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* A lap mögötti „vászon" sötét, mint a fejléc és a lábléc: ha a böngésző a lap tetején
+     vagy alján túlhúzva rugózik, nem a világos háttér villan ki. (A világos háttér a body-é.) */
+  background: var(--coal);
+}
+/* Egérrel és érintőpaddal a túlhúzás (rugózás) ki is van kapcsolva. Telefonon megmarad,
+   mert ott ez a „lehúzva frissítés" mozdulata – de ott is a sötét vászon látszik. */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.012em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-h1);
+  line-height: 1;
+}
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+}
+h3,
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.08;
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+/* Sárga vagy fehér felületen a sárga keret nem látszana: ott antracit */
+.btn-primary:focus-visible,
+.call-bar:focus-visible,
+.cta-band :focus-visible,
+.form :focus-visible,
+.prose :focus-visible,
+.nav-sub :focus-visible,
+.section-card :focus-visible,
+.legal-toc :focus-visible {
+  outline-color: var(--ink);
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --- Segédosztályok ------------------------------------------------------ */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  padding: 0.8rem 1.2rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.icon,
+.picto {
+  flex: none;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.lead {
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Kiemelt szó a címekben: világos háttéren sárga „filctoll”, sötéten sárga betű */
+.hl {
+  background: linear-gradient(transparent 56%, var(--yellow) 56%, var(--yellow) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+}
+
+/* Kis felirat a címek fölött: rövid sárga vonal + megnevezés (sorszám nélkül) */
+.kicker,
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kicker::before,
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1.75rem;
+  height: 3px;
+  background: var(--yellow);
+}
+
+/* Ami rámutatásra reagál, azon kézmutató a kurzor – akkor is, ha maga az elem nem hivatkozás
+   (a „Mit vállalunk?” kártyák, a géplista sorai és a „Rólunk” fotó csak kiemelődnek). */
+.svc,
+.offer,
+.machine,
+.about-media {
+  cursor: pointer;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.link-arrow .icon {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: var(--r-sm);
+  background: var(--yellow);
+  color: var(--ink);
+  transition: transform 0.35s var(--ease);
+}
+.link-arrow:hover .icon {
+  transform: translateX(5px);
+}
+
+.checks {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-weight: 500;
+}
+.checks .icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 0.15rem;
+  padding: 4px;
+  border-radius: var(--r-sm);
+  background: var(--yellow);
+  stroke-width: 3;
+}
+
+/* Figyelmeztető sáv: a logóváltozat „munkagép” motívuma – takarékosan használjuk */
+.hazard {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0, var(--yellow) 14px, var(--ink) 14px, var(--ink) 28px);
+}
+
+/* Még kitöltendő adat jelölése az előnézetben */
+.todo {
+  padding: 0.1em 0.45em;
+  border-radius: var(--r-sm);
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* --- Gombok ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-label);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.3s,
+    transform 0.3s var(--ease);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn .icon {
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover .icon-arrow-right {
+  transform: translateX(4px);
+}
+.btn-lg {
+  min-height: 52px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.0625rem;
+}
+.btn-primary {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.btn-primary:hover {
+  background: var(--yellow-soft);
+  box-shadow: 0 12px 30px -10px rgba(255, 194, 14, 0.7);
+  transform: translateY(-2px);
+}
+.btn-primary:hover .icon-phone {
+  animation: ring 0.6s var(--ease);
+}
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+.btn-outline,
+.btn-ghost-dark {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn-outline:hover,
+.btn-ghost-dark:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn-dark {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn-dark:hover {
+  background: var(--graphite);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+/* --- Címkék, szűrőgombok ------------------------------------------------------ */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--r-sm);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s var(--ease);
+}
+.chip:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.chip:active {
+  transform: scale(0.96);
+}
+.chip.is-active {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--white);
+}
+.chip-count {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.chip.is-active .chip-count {
+  color: var(--yellow);
+}

@@ -1,0 +1,15 @@
+# A build kimenete – a Cloudflare minden telepítéskor újra elkészíti
+dist/
+
+# Függőségek (a weboldalnak nincs; csak a képgeneráló segédeszköz telepít ide)
+node_modules/
+
+# TITKOS: helyi API-kulcsok. Soha ne kerüljön a tárolóba!
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+.DS_Store
+*.log

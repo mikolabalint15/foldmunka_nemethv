@@ -1,0 +1,273 @@
+/* ==========================================================================
+   05 – Mozgás: nyitóanimáció, görgetésre megjelenő elemek, képek „függönye”,
+        oldalváltás, csökkentett mozgás, nyomtatás
+   Elv: az animáció segít és finomít, de semmi sem múlik rajta – JavaScript
+   nélkül és csökkentett mozgás mellett is minden tartalom azonnal látszik.
+   ========================================================================== */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes hero-zoom {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes hero-drift {
+  to {
+    translate: 0 9%;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* --- Nyitóanimáció ---------------------------------------------------------------- */
+/* Kezdőlap: a címsor sorai alulról „bújnak elő”, a többi elem utánuk érkezik */
+.hero h1 .line > span {
+  animation: line-up 1s var(--ease-out) 0.1s both;
+}
+.hero h1 .line:nth-child(2) > span {
+  animation-delay: 0.2s;
+}
+.hero h1 .line:nth-child(3) > span {
+  animation-delay: 0.3s;
+}
+.hero-chip {
+  animation: rise 0.8s var(--ease-out) both;
+}
+.hero-copy,
+.hero-links {
+  animation: rise 0.9s var(--ease-out) 0.5s both;
+}
+.hero-links {
+  animation-delay: 0.62s;
+}
+/* Az adatsáv számai egymás után érkeznek */
+.fact {
+  animation: rise 0.8s var(--ease-out) 0.7s both;
+}
+.fact:nth-child(2) {
+  animation-delay: 0.78s;
+}
+.fact:nth-child(3) {
+  animation-delay: 0.86s;
+}
+.fact:nth-child(4) {
+  animation-delay: 0.94s;
+}
+.hero-media img {
+  animation: hero-zoom 2.2s var(--ease-out) both;
+}
+/* Görgetéskor a nyitókép lassabban mozdul, mint a lap (ahol a böngésző támogatja) */
+@supports (animation-timeline: scroll()) {
+  .hero-media img {
+    animation:
+      hero-zoom 2.2s var(--ease-out) both,
+      hero-drift linear both;
+    animation-timeline: auto, scroll(root block);
+    animation-range:
+      normal,
+      0 100vh;
+  }
+}
+
+/* Aloldalak, üzenetoldalak */
+.page-hero-copy > *,
+.page-hero--plain > .container > *,
+.notice-inner > * {
+  animation: rise 0.8s var(--ease-out) both;
+}
+.page-hero-copy > :nth-child(2),
+.page-hero--plain > .container > :nth-child(2),
+.notice-inner > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.page-hero-copy > :nth-child(3),
+.page-hero--plain > .container > :nth-child(3),
+.notice-inner > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.page-hero-copy > :nth-child(4),
+.notice-inner > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.notice-inner > :nth-child(5) {
+  animation-delay: 0.32s;
+}
+.page-hero-media {
+  animation: rise 0.7s var(--ease-out) 0.1s both;
+}
+
+/* --- Görgetésre megjelenő elemek ------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.55s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* A megjelenés után a saját (hover) átmenetek éljenek, késleltetés nélkül */
+.js [data-reveal].is-done {
+  transition-delay: 0s;
+}
+.js .offer[data-reveal].is-done {
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+
+/* Képek: a keret a többi elemmel együtt érkezik, a kép közben finoman a helyére húzódik.
+   (Nincs kitakarás: a böngésző így már a képernyőre érés ELŐTT letölti a képet.) */
+.js [data-reveal="img"] img {
+  transform: scale(1.05);
+  transition: transform 0.8s var(--ease-out);
+}
+.js [data-reveal="img"].is-in img {
+  transform: none;
+}
+
+/* Betöltődő képek finom megjelenése */
+.js img.is-lazy {
+  opacity: 0;
+}
+.js img.is-lazy.is-loaded {
+  opacity: 1;
+  transition:
+    opacity 0.25s,
+    transform 0.8s var(--ease-out);
+}
+
+/* --- Oldalak közti finom áttűnés (ahol a böngésző támogatja) ---------------------------- */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+
+/* --- Csökkentett mozgás: aki ezt kéri a készülékén, annál nincs animáció ----------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal="img"] img,
+  .js [data-reveal="img"] figcaption {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .js .step::before {
+    transform: none;
+  }
+  .header-progress,
+  .hero-media img {
+    animation: none !important;
+  }
+  .header-progress {
+    display: none;
+  }
+  .lb-stage.is-loading .lb-spinner,
+  .form.is-sending .form-spinner {
+    animation-duration: 0.9s !important;
+    animation-iteration-count: infinite !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* --- Nyomtatás ------------------------------------------------------------------------------ */
+@media print {
+  .site-header,
+  .call-bar,
+  .to-top,
+  .hero-actions,
+  .hero-links,
+  .g-filters,
+  .g-more,
+  .form,
+  .cta-band,
+  .legal-toc,
+  .hazard {
+    display: none !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal] img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  html {
+    background: #fff;
+  }
+  body {
+    font-size: 11pt;
+    background: #fff;
+  }
+  .section {
+    padding-block: 1.5rem;
+  }
+  .hero,
+  .page-hero,
+  .notice,
+  .facts,
+  .section-dark,
+  .section-card,
+  .site-footer {
+    min-height: 0;
+    margin: 0;
+    border-radius: 0;
+    background: none !important;
+    color: #000 !important;
+  }
+  .hero-content,
+  .page-hero > .container,
+  .notice-inner {
+    padding-block: 1rem;
+  }
+  .hero-media {
+    display: none;
+  }
+  .hero h1 .line {
+    clip-path: none;
+  }
+  .section-dark p,
+  .section-dark .lead,
+  .hero-lead,
+  .site-footer {
+    color: #333 !important;
+  }
+  .legal {
+    display: block;
+  }
+  .prose {
+    padding: 0;
+  }
+}

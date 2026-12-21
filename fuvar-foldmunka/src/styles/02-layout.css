@@ -1,0 +1,757 @@
+/* ==========================================================================
+   02 – Az oldal váza: fejléc, menü, szakaszok, lábléc, hívássáv
+        Töréspontok: 520 / 640 / 760 / 1000 / 1160 px
+   ========================================================================== */
+
+/* --- Fejléc: rögzített, teljes szélességű sáv -------------------------------------
+   A lap tetején átlátszó (a nyitókép látszik mögötte), görgetéskor antracit lesz. */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: var(--white);
+}
+/* A hátteret külön réteg adja, hogy a teljes képernyős mobilmenü ne ehhez igazodjon */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transition:
+    opacity 0.35s,
+    box-shadow 0.35s;
+}
+.js .site-header:not(.is-stuck)::before {
+  opacity: 0;
+}
+.site-header.is-stuck::before {
+  background: rgba(20, 21, 23, 0.92);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+.nav-open .site-header::before {
+  opacity: 0;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  height: var(--bar-h);
+  margin-inline: auto;
+}
+/* Olvasási folyamatjelző a fejléc alján (ahol a böngésző támogatja) */
+.header-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .header-progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+    pointer-events: none;
+  }
+  .nav-open .header-progress {
+    display: none;
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--white);
+  text-decoration: none;
+}
+.logo-mark {
+  flex: none;
+  transition: transform 0.6s var(--ease-out);
+}
+.brand:hover .logo-mark {
+  transform: rotate(-10deg) scale(1.06);
+}
+.brand-text {
+  display: grid;
+  line-height: 1;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3125rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand-tag {
+  margin-top: 0.28rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.71875rem;
+  letter-spacing: 0.075em; /* így a jelmondat pontosan olyan széles, mint a név */
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--yellow);
+}
+.site-header .logo-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.header-call {
+  min-height: 42px;
+  margin-left: auto;
+  padding: 0.5rem 1rem;
+}
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+.menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.menu-bars {
+  display: grid;
+  gap: 6px;
+  width: 18px;
+}
+.menu-bars i {
+  height: 2px;
+  border-radius: var(--r-sm);
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+}
+.menu-bars i:nth-child(2) {
+  display: none;
+}
+.nav-open .menu-bars i:nth-child(1) {
+  transform: translateY(4px) rotate(45deg);
+}
+.nav-open .menu-bars i:nth-child(3) {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Menü – közös alapok */
+.nav-list,
+.nav-sub ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-sub-toggle .icon {
+  transition: transform 0.3s var(--ease);
+}
+.has-sub.is-open .nav-sub-toggle .icon {
+  transform: rotate(180deg);
+}
+.nav-sub-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem;
+  border-radius: var(--r-md);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.nav-sub-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--yellow);
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.35s var(--ease);
+}
+.nav-sub-link strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.nav-sub-link small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  color: var(--muted);
+}
+.nav-sub-link:hover .nav-sub-icon,
+.nav-sub-link[aria-current="page"] .nav-sub-icon {
+  background: var(--yellow);
+  color: var(--ink);
+  transform: rotate(-4deg);
+}
+
+.is-resizing .nav,
+.is-resizing .nav * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Menü – telefonon és táblagépen: felülről lenyíló, teljes képernyős panel */
+@media (max-width: 1159.98px) {
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: calc(var(--header-h) + 0.75rem) var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+    background: var(--coal);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.5s var(--ease-out),
+      visibility 0s 0.5s;
+  }
+  .nav-open .nav {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition-delay: 0s;
+  }
+  .nav-open,
+  .nav-open body {
+    overflow: hidden;
+  }
+  .nav-list > li {
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .nav-link {
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 0;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-align: left;
+  }
+  .nav-link.is-active,
+  .nav-link.is-current {
+    color: var(--yellow);
+  }
+  .nav-sub-toggle .icon {
+    width: 22px;
+    height: 22px;
+  }
+  .nav-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease);
+  }
+  .nav-sub > ul {
+    display: grid;
+    gap: 0.25rem;
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s 0.4s;
+  }
+  .has-sub.is-open .nav-sub {
+    grid-template-rows: 1fr;
+  }
+  .has-sub.is-open .nav-sub > ul {
+    visibility: visible;
+    padding-bottom: 1rem;
+    transition-delay: 0s;
+  }
+  .nav-sub-link {
+    padding-inline: 0;
+  }
+  .nav-sub-icon {
+    background: var(--graphite);
+  }
+  .nav-sub-link small {
+    color: var(--on-dark-muted);
+  }
+  .nav-extra {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+  }
+  .nav-extra-mail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    color: var(--on-dark-muted);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  /* A menüpontok egymás után úsznak be */
+  .nav-open .nav-list > li,
+  .nav-open .nav-extra {
+    animation: rise 0.6s var(--ease-out) 0.12s both;
+  }
+  .nav-open .nav-list > li:nth-child(2) {
+    animation-delay: 0.17s;
+  }
+  .nav-open .nav-list > li:nth-child(3) {
+    animation-delay: 0.22s;
+  }
+  .nav-open .nav-list > li:nth-child(4) {
+    animation-delay: 0.27s;
+  }
+  .nav-open .nav-list > li:nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .nav-open .nav-extra {
+    animation-delay: 0.4s;
+  }
+}
+/* Keskeny telefonon a fejlécben csak a hívás ikonja látszik (alul ott a hívássáv) */
+@media (max-width: 639.98px) {
+  .header-call {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+  .header-call span {
+    display: none;
+  }
+}
+@media (max-width: 379.98px) {
+  .brand-name {
+    font-size: 1.1875rem;
+  }
+  .brand-tag {
+    font-size: 0.6875rem;
+    letter-spacing: 0.052em;
+  }
+  .site-header .logo-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .brand {
+    gap: 0.5rem;
+  }
+}
+
+/* Menü – asztali nézet */
+@media (min-width: 1160px) {
+  .menu-toggle,
+  .nav-extra {
+    display: none;
+  }
+  .nav {
+    margin-left: auto;
+  }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+  }
+  .nav-link {
+    padding: 0.7rem 0.85rem;
+    transition: color 0.25s;
+  }
+  /* Vékony sárga vonal a menüpont alatt */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.85rem 0.35rem;
+    height: 2px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after,
+  .nav-link.is-current::after,
+  .has-sub.is-open > .nav-link::after {
+    transform: scaleX(1);
+  }
+  .has-sub {
+    position: relative;
+  }
+  .nav-sub {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: -0.5rem;
+    width: 21.5rem;
+    padding: 0.5rem;
+    border-radius: var(--r-lg);
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transform-origin: top left;
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--ease-out),
+      visibility 0s 0.3s;
+  }
+  /* Láthatatlan „híd”, hogy az egér ne essen ki a menüből a gomb és a panel között */
+  .nav-sub::before {
+    content: "";
+    position: absolute;
+    inset: -1.1rem 0 auto;
+    height: 1.1rem;
+  }
+  .has-sub.is-open .nav-sub,
+  .no-js .has-sub:hover .nav-sub,
+  .no-js .has-sub:focus-within .nav-sub {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .nav-sub ul {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .nav-sub-link:hover,
+  .nav-sub-link[aria-current="page"] {
+    background: var(--paper);
+  }
+  .header-call {
+    margin-left: 0.75rem;
+  }
+}
+
+/* JavaScript nélkül a menü egyszerű, mindig látható lista */
+@media (max-width: 1159.98px) {
+  .no-js .menu-toggle {
+    display: none;
+  }
+  .no-js .site-header {
+    position: static;
+    background: var(--ink);
+  }
+  .no-js .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 0.75rem;
+  }
+  .no-js .header-progress {
+    display: none;
+  }
+  .no-js .nav {
+    position: static;
+    z-index: auto;
+    visibility: visible;
+    clip-path: none;
+    order: 3;
+    width: 100%;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+  .no-js .nav-link {
+    padding: 0.6rem 0;
+    font-size: 1.25rem;
+  }
+  .no-js .nav-sub {
+    grid-template-rows: 1fr;
+  }
+  .no-js .nav-sub > ul {
+    visibility: visible;
+  }
+  .no-js .nav-extra {
+    display: none;
+  }
+  .no-js .hero,
+  .no-js .page-hero,
+  .no-js .notice {
+    --header-h: 0px;
+  }
+}
+
+/* --- Szakaszok ------------------------------------------------------------------ */
+.section {
+  padding-block: var(--section);
+}
+.section-dark {
+  background: var(--ink);
+  color: var(--white);
+}
+.section-card {
+  background: var(--white);
+}
+.section-dark .lead,
+.section-dark p {
+  color: var(--on-dark-muted);
+}
+.section-dark .kicker,
+.page-hero .kicker,
+.page-hero .eyebrow {
+  color: var(--on-dark-muted);
+}
+.section-dark .hl,
+.page-hero .hl {
+  background: none;
+  color: var(--yellow);
+}
+/* Szakaszcím: balra a cím, jobbra (alulra igazítva) a bevezető */
+.section-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.section-head > * {
+  margin: 0;
+  min-width: 0;
+}
+.section-head .lead {
+  max-width: 34rem;
+}
+@media (min-width: 1000px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.25rem 4rem;
+  }
+  .section-head .kicker,
+  .section-head > h2:last-child {
+    grid-column: 1 / -1;
+  }
+  .section-head .lead {
+    padding-bottom: 0.25rem;
+  }
+  /* Keskeny hasábban (pl. géppark, terület) a cím és a bevezető egymás alatt marad */
+  .section-head--stack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+.split {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+.split h2 + .lead {
+  margin-top: 1.25rem;
+}
+@media (min-width: 1000px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* --- Lábléc ---------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  background: var(--coal);
+  color: var(--on-dark-muted);
+  font-size: var(--fs-sm);
+  overflow: hidden;
+}
+.footer-grid {
+  display: grid;
+  gap: 2.5rem 2rem;
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem);
+}
+.footer-brand p {
+  max-width: 24rem;
+  margin-top: 1.25rem;
+}
+.footer-title {
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.site-footer .footer-title {
+  color: var(--white);
+}
+.footer-col ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-col a,
+.footer-col span,
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.2s,
+    transform 0.3s var(--ease);
+}
+.footer-col a:hover,
+.footer-legal a:hover {
+  color: var(--yellow);
+}
+.footer-col:not(:has(.footer-contact)) a:hover {
+  transform: translateX(4px);
+}
+.footer-contact .icon {
+  color: var(--yellow);
+}
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line-dark);
+}
+.footer-bottom p {
+  margin: 0;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+  }
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* --- Hívássáv telefonon + „vissza a tetejére” gomb ---------------------------------- */
+.call-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 54px;
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 -8px 24px -10px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.45s var(--ease-out);
+}
+.js .call-bar:not(.is-visible),
+.nav-open .call-bar,
+.is-typing .call-bar {
+  transform: translateY(110%);
+}
+.to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(70px + env(safe-area-inset-bottom));
+  z-index: 39;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s var(--ease),
+    visibility 0s 0.3s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.to-top.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.to-top:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+/* Hely a rögzített hívássávnak, hogy ne takarja ki a lábléc alját */
+@media (max-width: 759.98px) {
+  .site-footer {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 760px) {
+  .call-bar {
+    display: none;
+  }
+  .to-top {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
