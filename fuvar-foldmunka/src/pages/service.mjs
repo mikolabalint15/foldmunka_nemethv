@@ -1,4 +1,4 @@
-// A három szolgáltatás-aloldal közös sablonja (Gépi földmunka, Fuvarozás, Daruzás és rakodás).
+// A szolgáltatás-aloldalak közös sablonja (Gépi földmunka, Fuvarozás, Daruzás és rakodás, Bontási munkák).
 import { site } from '../../site.config.mjs';
 import { html, esc, huList } from '../lib/html.mjs';
 import { icon, picto } from '../lib/icons.mjs';
@@ -38,7 +38,7 @@ export function servicePage(ctx, s) {
         <a class="btn btn-ghost btn-lg" href="/#ajanlatkeres">Ajánlatot kérek ${icon('arrow-right')}</a>
       </div>
     </div>
-    <div class="page-hero-media">
+    <div class="page-hero-media page-hero-media--${s.id}">
       ${photoImg(heroPhoto, { sizes: HERO_SIZES, eager: true })}
       <span class="page-hero-badge" aria-hidden="true">${picto(s.picto, { size: 64 })}</span>
     </div>
@@ -112,7 +112,7 @@ export function servicePage(ctx, s) {
       ${kicker('Szolgáltatások')}
       <h2 id="tovabbi-cim">További szolgáltatásaink</h2>
     </header>
-    <div class="svc-grid svc-grid--two">
+    <div class="svc-grid svc-grid--three">
       ${others.map((o) => serviceCard(o))}
     </div>
   </div>

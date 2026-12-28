@@ -101,7 +101,7 @@
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
-/* Gyors ugrás a három szolgáltatásra (asztali nézetben) */
+/* Gyors ugrás a szolgáltatásokra (asztali nézetben) */
 .hero-links {
   display: none;
 }
@@ -356,6 +356,12 @@
   .page-hero-media img {
     aspect-ratio: 5 / 4;
   }
+}
+
+/* A bontókalapács a kép bal oldalán áll: itt a jelvény a jobb sarokba kerül */
+.page-hero-media--bontas .page-hero-badge {
+  right: 0;
+  left: auto;
 }
 
 .crumbs {

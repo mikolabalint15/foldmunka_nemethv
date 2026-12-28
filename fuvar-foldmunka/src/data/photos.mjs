@@ -1,6 +1,7 @@
 // A galéria fotói. Sorrend = megjelenési sorrend (a legerősebb képek elöl).
 //   no:      az eredeti sorszám (az árajánlat és a megrendelés ezekre a számokra hivatkozik)
-//   cat:     foldmunka | fuvarozas | daruzas
+//            a 40-estől: az ügyfél Facebook-oldaláról átvett képek
+//   cat:     foldmunka | fuvarozas | daruzas | bontas
 //   file:    fájlnév kiterjesztés nélkül – public/kepek/munkak/<file>.webp (1800 px); a kisebb
 //            változatokat a tools/make-images.mjs készíti a w420 … w1200 almappákba
 //   portrait: álló kép (1350×1800), egyébként fekvő (1800×1350)
@@ -11,12 +12,14 @@ export const categories = {
   foldmunka: 'Földmunka',
   fuvarozas: 'Fuvarozás',
   daruzas: 'Daruzás és rakodás',
+  bontas: 'Bontás',
 };
 
 export const photos = [
   { no: 34, cat: 'foldmunka', file: 'geppark-a-munkateruleten', title: 'Gépparkunk a munkaterületen', alt: 'Minikotró, Bobcat rakodógép és darus-billencs teherautó együtt egy munkaterületen' },
   { no: 2, cat: 'fuvarozas', file: 'omlesztett-anyag-szallitasa-billencs-teherautoval', title: 'Ömlesztett anyag szállítása', alt: 'Billencs teherautó ömlesztett anyagot borít le a munkaterületen' },
   { no: 7, cat: 'daruzas', file: 'raklapos-epitoanyag-darus-rakodasa', title: 'Raklapos építőanyag mozgatása', alt: 'Darus teherautó raklapos építőanyagot rakodik egy épülő ház mellett' },
+  { no: 40, cat: 'bontas', file: 'bontokalapacs-minikotron', title: 'Bontókalapács a minikotrón', alt: 'Kubota minikotró a gémjére szerelt bontókalapáccsal egy ház udvarán' },
   { no: 36, cat: 'foldmunka', file: 'foldmunka-minikotroval-epulet-mellett', title: 'Földmunka az épület mellett', alt: 'Minikotró földet emel ki egy családi ház mellett' },
   { no: 33, cat: 'fuvarozas', file: 'minikotro-a-billencs-teherauto-platojan', title: 'Minikotró a billencs platóján', alt: 'Minikotró a darus-billencs teherautó platóján, szállításra készen' },
   { no: 35, cat: 'daruzas', file: 'anyagmozgatas-bobcat-rakodogeppel', title: 'Anyagmozgatás rakodógéppel', alt: 'Bobcat rakodógép földet emel egy földkupac mellett' },
@@ -44,6 +47,8 @@ export const photos = [
   { no: 12, cat: 'fuvarozas', file: 'minikotro-szallitasa-kisteherautoval', title: 'Minikotró szállítása', alt: 'Minikotró a billencs kisteherautó platóján' },
   { no: 27, cat: 'foldmunka', file: 'gyokerek-es-novenyi-maradvanyok-rendezese', title: 'Gyökerek és növényi maradványok rendezése', alt: 'Bobcat rakodógép gyökereket és növényi maradványokat gyűjt össze' },
   { no: 20, cat: 'daruzas', file: 'novenyi-anyag-rakodasa-daruval', title: 'Növényi anyag rakodása', alt: 'Darus teherautó növényi anyagot emel a platóra' },
+  { no: 42, cat: 'bontas', file: 'minikotro-bontokalapaccsal', title: 'Minikotró bontókalapáccsal', alt: 'Kubota minikotró teljes egészében, a gémjén bontókalapáccsal', portrait: true },
+  { no: 41, cat: 'bontas', file: 'bontokalapacs-kozelrol', title: 'A bontókalapács közelről', alt: 'Bontókalapács a minikotró gémjén, közelről', portrait: true },
   { no: 39, cat: 'fuvarozas', file: 'zsaluzoelemek-fuvarozasa', title: 'Zsaluzóelemek fuvarozása', alt: 'Zsaluzóelemekkel megrakott darus teherautó', portrait: true },
   { no: 4, cat: 'foldmunka', file: 'minikotro-epulet-mellett', title: 'Minikotró épület mellett', alt: 'Minikotró dolgozik egy régi épület mellett' },
   { no: 9, cat: 'fuvarozas', file: 'raklapos-aru-szallitasa', title: 'Raklapos áru szállítása', alt: 'Raklapos építőanyaggal megrakott darus teherautó', portrait: true },

@@ -23,7 +23,7 @@ export function businessLd(base) {
     '@type': 'LocalBusiness',
     '@id': businessId(base),
     name: site.name,
-    description: 'Gépi földmunka, fuvarozás, daruzás és rakodás saját gépparkkal, tapolcai székhellyel Veszprém, Zala és Somogy megyében.',
+    description: 'Gépi földmunka, bontás, fuvarozás, daruzás és rakodás saját gépparkkal, tapolcai székhellyel Veszprém, Zala és Somogy megyében.',
     url: `${base}/`,
     telephone: site.phone.href,
     email: site.email,

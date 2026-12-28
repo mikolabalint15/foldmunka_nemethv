@@ -21,7 +21,7 @@ function hero() {
     <h1 id="hero-cim"><span class="line"><span>Gépi földmunka</span></span> <span class="line"><span>és fuvarozás</span></span> <em class="line"><span>Tapolcán és környékén</span></em></h1>
     <div class="hero-bottom">
       <div class="hero-copy">
-        <p class="hero-lead">Árokásás, tereprendezés, billencs fuvar és darus rakodás saját gépekkel. Földmunka, szállítás és rakodás egy kézben.</p>
+        <p class="hero-lead">Árokásás, tereprendezés, bontás, billencs fuvar és darus rakodás saját gépekkel. Földmunka, szállítás és rakodás egy kézben.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="${tel}">${icon('phone')} Hívjon: ${site.phone.display}</a>
           <a class="btn btn-ghost btn-lg" href="#ajanlatkeres">Ajánlatot kérek ${icon('arrow-right')}</a>
@@ -62,7 +62,7 @@ function servicesSection() {
   <div class="container">
     <header class="section-head" data-reveal>
       ${kicker('Szolgáltatások')}
-      <h2 id="szolg-cim">Földmunka, fuvarozás és daruzás <span class="hl">egy kézben</span></h2>
+      <h2 id="szolg-cim">Földmunka, bontás, fuvarozás és daruzás <span class="hl">egy kézben</span></h2>
       <p class="lead">A kisebb udvari munkáktól az építkezések anyagmozgatásáig: a feladathoz illő géppel érkezünk.</p>
     </header>
     <div class="svc-grid">
@@ -118,10 +118,10 @@ function about() {
       ${kicker('Rólunk')}
       <h2 id="rolunk-cim">Tapolcai vállalkozás, <span class="hl">saját gépparkkal</span></h2>
       <p class="lead">Vállalkozásunk ${site.foundingYear}-ben alakult Tapolcán. Fuvarozással és gépi földmunkával foglalkozunk ${countyNames} megyében.</p>
-      <p>A különböző méretű gépeknek köszönhetően a földmunkát, a rakodást és a szállítást a feladathoz tudjuk igazítani – így egyetlen hívással mindhárom megoldható.</p>
+      <p>A különböző méretű gépeknek köszönhetően a földmunkát, a bontást, a rakodást és a szállítást a feladathoz tudjuk igazítani – így egyetlen hívással mind megoldható.</p>
       <ul class="checks" role="list">
         <li>${icon('check', { size: 18 })} Saját géppark, öt géppel</li>
-        <li>${icon('check', { size: 18 })} Földmunka, fuvar és rakodás egy kézben</li>
+        <li>${icon('check', { size: 18 })} Földmunka, bontás, fuvar és rakodás egy kézben</li>
         <li>${icon('check', { size: 18 })} Kompakt gépek a szűkebb helyekre is</li>
       </ul>
       <a class="link-arrow" href="#geppark">Ismerje meg a gépparkot ${icon('arrow-right', { size: 18 })}</a>
@@ -163,7 +163,7 @@ function area() {
     <header class="section-head section-head--stack" data-reveal>
       ${kicker('Szolgáltatási terület')}
       <h2 id="terulet-cim">Hol vállalunk munkát?</h2>
-      <p class="lead">Tapolcai székhellyel <strong>${countyNames} megyében</strong> vállalunk gépi földmunkát, fuvarozást és daruzást.</p>
+      <p class="lead">Tapolcai székhellyel <strong>${countyNames} megyében</strong> vállalunk gépi földmunkát, bontást, fuvarozást és daruzást.</p>
       <p class="area-note">Nem találja a települését? Előzetes egyeztetéssel, egyedi díjszabás mellett más helyszíneken is vállalunk munkát. <a href="${tel}">Hívjon: ${site.phone.display}</a></p>
     </header>
     ${areaBlock()}
@@ -176,7 +176,7 @@ export function homePage(ctx) {
   const body = [hero(), facts(), servicesSection(), fleet(), gallerySection(), about(), steps(), area(), contactSection()].join('\n');
   return page(ctx, {
     title: 'Gépi földmunka és fuvarozás Tapolca | Németh Viktor E.V.',
-    description: `Gépi földmunka, billencs fuvarozás és darus rakodás saját gépparkkal Tapolcán, ${countyNames} megyében. Hívjon: ${site.phone.display}.`,
+    description: `Gépi földmunka, bontás, billencs fuvarozás és darus rakodás saját gépparkkal Tapolcán, ${countyNames} megyében. Hívjon: ${site.phone.display}.`,
     path: '/',
     body,
     bodyClass: 'is-home',

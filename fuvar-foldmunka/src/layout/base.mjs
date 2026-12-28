@@ -64,7 +64,7 @@ function footer(ctx) {
   <div class="container footer-grid">
     <div class="footer-brand">
       ${brand({ markSize: 48 })}
-      <p>Gépi földmunka, fuvarozás, daruzás és rakodás saját gépparkkal. Tapolcai székhellyel, Veszprém, Zala és Somogy megyében.</p>
+      <p>Gépi földmunka, bontás, fuvarozás, daruzás és rakodás saját gépparkkal. Tapolcai székhellyel, Veszprém, Zala és Somogy megyében.</p>
     </div>
     <nav class="footer-col" aria-label="Szolgáltatások">
       <h2 class="footer-title">Szolgáltatások</h2>

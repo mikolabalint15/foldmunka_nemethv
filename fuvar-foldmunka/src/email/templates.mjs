@@ -60,7 +60,7 @@ a{color:${C.ink}}
     ${body}
     <tr><td class="px" bgcolor="${C.paper}" style="background:${C.paper};padding:26px 40px 28px;border-top:1px solid ${C.line};font:400 13px/20px ${FONT_BODY};color:${C.muted};">
       <p style="margin:0 0 6px;font:800 17px/22px ${FONT_HEAD};letter-spacing:.6px;text-transform:uppercase;color:${C.ink};">${esc(site.name)}</p>
-      <p style="margin:0 0 12px;">Gépi földmunka · Fuvarozás · Daruzás és rakodás<br>${esc(site.city)} · <a href="${telHref}" style="color:${C.ink};text-decoration:none;font-weight:600;">${site.phone.display}</a> · <a href="${home}" style="color:${C.ink};font-weight:600;">${esc(site.domain)}</a></p>
+      <p style="margin:0 0 12px;">Gépi földmunka · Bontás · Fuvarozás · Daruzás és rakodás<br>${esc(site.city)} · <a href="${telHref}" style="color:${C.ink};text-decoration:none;font-weight:600;">${site.phone.display}</a> · <a href="${home}" style="color:${C.ink};font-weight:600;">${esc(site.domain)}</a></p>
       <p style="margin:0;font-size:12px;line-height:18px;">${footerNote}</p>
     </td></tr>
   </table>

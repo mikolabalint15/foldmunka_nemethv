@@ -50,12 +50,17 @@ const BUCKET = 'M-8-4H7C18 0 20 15 9 23.5L-18 27.5L-9.5 18C-2.5 16.5 0.5 9-4.5 2
 const bucket = (x, y, rot = 0, flip = false, s = 1) => `<path d="${BUCKET}" transform="translate(${x} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s})"/>`;
 
 // Kotrógép oldalnézetben (jobbra néz), talaj: y=100.
-const EXCAVATOR = `<path fill-rule="evenodd" d="M17 86H63a7 7 0 0 1 0 14H17a7 7 0 0 1 0-14ZM18 90.2a2.8 2.8 0 0 0 0 5.6H62a2.8 2.8 0 0 0 0-5.6Z"/><path fill-rule="evenodd" d="M14 83V70a8 8 0 0 1 8-8H40V50a4 4 0 0 1 4-4H58a4 4 0 0 1 4 4V83ZM46 51.5V65H57V51.5Z"/><path d="M58 70L74 34L99 21" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M99 21L117 47" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>${bucket(117, 49, 8)}`;
+const EXCAVATOR_BODY = `<path fill-rule="evenodd" d="M17 86H63a7 7 0 0 1 0 14H17a7 7 0 0 1 0-14ZM18 90.2a2.8 2.8 0 0 0 0 5.6H62a2.8 2.8 0 0 0 0-5.6Z"/><path fill-rule="evenodd" d="M14 83V70a8 8 0 0 1 8-8H40V50a4 4 0 0 1 4-4H58a4 4 0 0 1 4 4V83ZM46 51.5V65H57V51.5Z"/><path d="M58 70L74 34L99 21" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M99 21L117 47" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>`;
+const EXCAVATOR = `${EXCAVATOR_BODY}${bucket(117, 49, 8)}`;
+// Bontókalapács (törőfej) a kanál helyén, a hegye a talajon.
+const HAMMER = '<path d="M108 45H126V52H124V76H110V52H108ZM114 78H120V94L117 100L114 94Z"/>';
 
 // --- Gép-piktogramok (kitöltött sziluettek, currentColor) ----------------------------
 const PICTO = {
   // Minikotró
   kotro: { vb: '6 10 136 96', d: EXCAVATOR },
+  // Minikotró bontókalapáccsal
+  bonto: { vb: '6 10 136 96', d: `${EXCAVATOR_BODY}${HAMMER}` },
   // Billencs: felbillentett plató, mögötte a leborított anyag
   billencs: {
     vb: '-28 22 140 84',

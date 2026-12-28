@@ -43,10 +43,10 @@ export const photoPreload = (p, sizes) => ({ href: photoUrl(p, 880), srcset: src
 // --- Kis felirat a szakaszcímek fölött (megnevezés, sorszám nélkül) -------------------
 export const kicker = (label) => `<p class="kicker">${esc(label)}</p>`;
 
-// --- Szolgáltatáskártya: fotó, rajta a név, a leírás és a címkék ----------------------
+// --- Szolgáltatáskártya: felül a fotó (a teljes géppel), alatta a név, a leírás és a címkék -----
 export function serviceCard(s) {
-  return html`<article class="svc" data-reveal>
-        <div class="svc-media">${photoImg(photoByNo(s.cardPhoto), { sizes: '(min-width: 1000px) 420px, (min-width: 640px) 50vw, 100vw' })}</div>
+  return html`<article class="svc svc--${s.id}" data-reveal>
+        <div class="svc-media">${photoImg(photoByNo(s.cardPhoto), { sizes: '(min-width: 1200px) 440px, (min-width: 640px) 70vw, 140vw' })}</div>
         <span class="svc-go" aria-hidden="true">${icon('arrow-up-right', { size: 22 })}</span>
         <div class="svc-body">
           <span class="svc-ico">${picto(s.picto, { size: 34 })}</span>
@@ -211,7 +211,7 @@ export function contactSection({ title = 'Kérjen ajánlatot', headingId = 'kapc
     <div class="contact-info" data-reveal>
       ${kicker('Kapcsolat')}
       <h2 id="${headingId}">${title}</h2>
-      <p class="lead">Földmunka, fuvar vagy rakodás? Hívjon telefonon, vagy írja meg, miben segíthetünk.</p>
+      <p class="lead">Földmunka, bontás, fuvar vagy rakodás? Hívjon telefonon, vagy írja meg, miben segíthetünk.</p>
       <a class="contact-phone" href="${tel}">
         <small>${icon('phone', { size: 18 })} Telefon</small>
         <strong>${site.phone.display}</strong>

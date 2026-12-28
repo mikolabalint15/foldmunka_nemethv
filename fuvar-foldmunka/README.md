@@ -4,7 +4,7 @@ Fuvarozás és gépi földmunka, Tapolca. Statikus weboldal saját, függőség 
 generátorral; tárhely: Cloudflare Pages; az ajánlatkérő űrlap leveleit a Resend küldi.
 
 - **Arculat:** „Antracit és sárga” (3. logóváltozat) – Big Shoulders + Inter
-- **Oldalak:** kezdőlap, 3 szolgáltatás-aloldal, Adatkezelési tájékoztató, Impresszum,
+- **Oldalak:** kezdőlap, 4 szolgáltatás-aloldal, Adatkezelési tájékoztató, Impresszum,
   köszönő- és hibaoldal, 404, valamint (csak a tesztváltozatban) e-mail-előnézet
 - **Nincs:** süti, követőkód, külső betűtípus, CDN, npm-függőség
 

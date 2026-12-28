@@ -1,4 +1,7 @@
-// A három szolgáltatás: a kezdőlap kártyái és a három aloldal ebből készül.
+// A négy szolgáltatás: a kezdőlap kártyái és a négy aloldal ebből készül.
+// A kártyákon (cardPhoto) a gépnek teljes egészében látszania kell: a képkivágást a
+// src/styles/03-components.css „.svc--<id>” szabályai állítják be fotónként.
+// A „Bontási munkák” szövege az ügyfél 2026. december 21-i Facebook-bejegyzését követi.
 // A kulcsszavak az árajánlat 4.6 pontjának javaslatát követik (földmunka, fuvarozás,
 // daruzás csoport). A „Ha Ön vállalja” csoport tételei (homok-, sóder-, termőföld-
 // szállítás, sitt elszállítása, gépszállítás) SZÁNDÉKOSAN nincsenek benne: csak az
@@ -76,13 +79,13 @@ export const services = [
     name: 'Daruzás és rakodás',
     cardText: 'Szállítás és helyszíni anyagmozgatás darus teherautóval és rakodógéppel: raklapos áru, építőanyag, faanyag.',
     tags: ['Darus rakodás', 'Anyagmozgatás', 'Raklapos áru'],
-    cardPhoto: 7,
+    cardPhoto: 17,
     title: 'Daruzás, darus rakodás – Tapolca | Németh Viktor E.V.',
     description: 'Darus teherautó és rakodógép helyszíni anyagmozgatáshoz: raklapos áru, építőanyag és faanyag rakodása Tapolcán, Veszprém, Zala és Somogy megyében.',
     h1: 'Daruzás és darus rakodás',
     h1Accent: 'Tapolcán és környékén',
     lead: 'Helyszíni anyagmozgatás darus teherautóval és rakodógéppel: raklapos áru, építőanyag és faanyag rakodása, a feladathoz igazodva.',
-    heroPhoto: 17,
+    heroPhoto: 22,
     offerTitle: 'Milyen rakodást vállalunk?',
     offers: [
       { name: 'Darus rakodás', text: 'Raklapos áru és építőanyag fel- és lerakása a teherautó saját darujával.' },
@@ -97,6 +100,37 @@ export const services = [
       { q: 'A szállítást és a rakodást egyszerre is vállalják?', a: 'Igen. A darus-billencs teherautó a rakományt fel is rakja, el is viszi, és a helyszínen le is rakja – legfeljebb 7 tonnáig.' },
       { q: 'Mit érdemes megadni az ajánlatkéréshez?', a: 'A helyszínt, a mozgatandó anyag fajtáját, mennyiségét és hozzávetőleges súlyát, valamint a kért időpontot. Néhány fotó a helyszínről segít felmérni, hogyan fér oda a gép.' },
       { q: 'Mely településeken vállalnak daruzást?', a: 'Tapolcai székhellyel Veszprém, Zala és Somogy megyében dolgozunk. Előzetes egyeztetéssel, egyedi díjszabás mellett más helyszíneken is vállalunk munkát.' },
+    ],
+  },
+  {
+    id: 'bontas',
+    slug: 'bontas-bontokalapaccsal',
+    picto: 'bonto',
+    name: 'Bontási munkák',
+    cardText: 'Beton, járda, aszfalt és köves felületek feltörése, monolit szerkezetek zúzása, épületek bontása minikotróra szerelt bontókalapáccsal.',
+    tags: ['Betontörés', 'Aszfaltbontás', 'Épületbontás'],
+    cardPhoto: 42,
+    title: 'Bontás bontókalapáccsal – Tapolca | Németh Viktor E.V.',
+    description: 'Beton, járda és aszfalt feltörése, monolit szerkezetek zúzása és épületek bontása bontókalapáccsal (törőfejjel) Tapolcán, Keszthelyen, Sümegen és környékén.',
+    h1: 'Bontás bontókalapáccsal',
+    h1Accent: 'Tapolcán és környékén',
+    lead: 'Betonfelületek, járdák és aszfaltos utak felbontása, monolit szerkezetek zúzása és épületek bontása minikotróra szerelt bontókalapáccsal (törőfejjel).',
+    heroPhoto: 40,
+    offerTitle: 'Milyen bontást vállalunk?',
+    offers: [
+      { name: 'Beton, járda, aszfalt', text: 'Betonfelületek, járdák és aszfaltos utak felbontása.' },
+      { name: 'Monolit szerkezetek', text: 'Egybeöntött betonszerkezetek zúzása.' },
+      { name: 'Köves felületek', text: 'Köves felületek felvésése, ahol a kotrókanál már nem boldogul.' },
+      { name: 'Épületbontás', text: 'Épületek bontása, előzetes egyeztetés alapján.' },
+      { name: 'Egyéb szilárd burkolat', text: 'Minden más szilárd burkolatú felület és tárgy felszámolása.' },
+    ],
+    machines: ['kubota-kx101'],
+    machinesText: 'A bontókalapácsot (törőfejet) a minikotró gémjére szereljük a kanál helyére.',
+    galleryTitle: 'Bontás képekben',
+    faq: [
+      { q: 'Milyen felületeket tudnak feltörni?', a: 'Betont, járdát, aszfaltot, köves felületet és monolit szerkezetet is. Ha nem biztos benne, hogy a feladat megoldható-e bontókalapáccsal, hívjon minket, vagy küldjön néhány fotót.' },
+      { q: 'Mit érdemes megadni az ajánlatkéréshez?', a: 'A helyszínt, a bontandó felület vagy szerkezet anyagát, méretét és hozzávetőleges vastagságát, valamint a kért időpontot. Néhány helyszíni fotó és a bejárat szélessége sokat segít.' },
+      { q: 'Mely településeken vállalnak bontást?', a: 'Tapolcai székhellyel Veszprém, Zala és Somogy megyében dolgozunk. Előzetes egyeztetéssel, egyedi díjszabás mellett más helyszíneken is vállalunk munkát.' },
     ],
   },
 ];

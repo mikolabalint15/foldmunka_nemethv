@@ -4,7 +4,8 @@
         sárga hívássáv
    ========================================================================== */
 
-/* --- Szolgáltatáskártyák: fotó, rajta a szöveg ----------------------------------- */
+/* --- Szolgáltatáskártyák: felül a fotó, alatta a szöveg ---------------------------
+   A fotóra nem kerül szöveg, hogy a gép teljes egészében látszódjon. */
 .svc-grid {
   display: grid;
   gap: clamp(0.75rem, 1.2vw, 1rem);
@@ -14,17 +15,15 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(21rem, 96vw, 24rem);
   border-radius: var(--r-lg);
   background: var(--graphite);
   color: var(--white);
   overflow: hidden;
 }
 .svc-media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  position: relative;
+  aspect-ratio: 14 / 15;
+  overflow: hidden;
 }
 .svc-media img {
   width: 100%;
@@ -32,11 +31,18 @@
   object-fit: cover;
   transition: transform 1.2s var(--ease-out);
 }
-.svc-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(20, 21, 23, 0.96) 0%, rgba(20, 21, 23, 0.82) 30%, rgba(20, 21, 23, 0.15) 68%, rgba(20, 21, 23, 0.3) 100%);
+/* Képkivágás fotónként: úgy igazítva, hogy a teljes gép a képen legyen */
+.svc--foldmunka .svc-media img {
+  object-position: 86% 50%;
+}
+.svc--fuvarozas .svc-media img {
+  object-position: 0% 50%;
+}
+.svc--daruzas .svc-media img {
+  object-position: 28% 50%;
+}
+.svc--bontas .svc-media img {
+  object-position: 50% 67%;
 }
 .svc-go {
   position: absolute;
@@ -60,11 +66,19 @@
   transition: transform 0.4s var(--ease-out);
 }
 .svc-body {
-  display: grid;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: 0.7rem;
-  padding: 1.25rem;
+  padding: 0 1.25rem 1.25rem;
+}
+.svc-body .tags {
+  margin-top: auto;
+  padding-top: 0.3rem;
 }
 .svc-ico {
+  position: relative;
+  margin-top: -22px;
   display: grid;
   place-items: center;
   width: 44px;
@@ -113,7 +127,7 @@
 }
 @media (hover: hover) {
   .svc:hover .svc-media img {
-    transform: scale(1.07);
+    transform: scale(1.03);
   }
   .svc:hover .svc-go {
     border-color: var(--yellow);
@@ -128,29 +142,17 @@
   .svc-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .svc {
-    min-height: 23rem;
-  }
-  /* Három kártyánál táblagépen az első teljes szélességű */
-  .svc-grid:not(.svc-grid--two) .svc:first-child {
-    grid-column: 1 / -1;
-    min-height: 20rem;
-  }
-  .svc-grid:not(.svc-grid--two) .svc:first-child p {
-    max-width: 34rem;
-  }
 }
-@media (min-width: 1000px) {
-  .svc-grid:not(.svc-grid--two) {
+/* Aloldalakon a másik három szolgáltatás egy sorban */
+@media (min-width: 760px) {
+  .svc-grid--three {
     grid-template-columns: repeat(3, 1fr);
   }
-  .svc-grid:not(.svc-grid--two) .svc,
-  .svc-grid:not(.svc-grid--two) .svc:first-child {
-    grid-column: auto;
-    min-height: clamp(25rem, 33vw, 29rem);
-  }
-  .svc-grid--two .svc {
-    min-height: 21rem;
+}
+/* Kezdőlap: mind a négy egy sorban */
+@media (min-width: 1200px) {
+  .svc-grid:not(.svc-grid--three) {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
