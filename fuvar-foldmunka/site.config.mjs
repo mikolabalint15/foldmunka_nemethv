@@ -38,10 +38,11 @@ export const site = {
 
   // --- Fotók -----------------------------------------------------------------
   photos: {
-    // Négy fotón (05., 08., 14., 19.) személy látszik. Csak az itt felsorolt sorszámúak
+    // Öt fotón (05., 08., 14., 19., 46.) személy látszik. Csak az itt felsorolt sorszámúak
     // jelennek meg; a többi a kész oldalba (dist/) sem kerül bele.
     // Az ügyfél válasza: 08., 14., 19. kikerülhet, a 05. NEM.
-    personPhotosAllowed: [8, 14, 19],
+    // A 46. a kitételre küldött képek között érkezett (2026. december 29.).
+    personPhotosAllowed: [8, 14, 19, 46],
   },
 
   // --- Jogi adatok (Impresszum + Adatkezelési tájékoztató) ----------------------

@@ -1,6 +1,7 @@
 // A galéria fotói. Sorrend = megjelenési sorrend (a legerősebb képek elöl).
 //   no:      az eredeti sorszám (az árajánlat és a megrendelés ezekre a számokra hivatkozik)
-//            a 40-estől: az ügyfél Facebook-oldaláról átvett képek
+//            40–42: az ügyfél Facebook-oldaláról átvett képek
+//            43–55: az ügyfél 2026. december 29-én küldött földmunkás képei
 //   cat:     foldmunka | fuvarozas | daruzas | bontas
 //   file:    fájlnév kiterjesztés nélkül – public/kepek/munkak/<file>.webp (1800 px); a kisebb
 //            változatokat a tools/make-images.mjs készíti a w420 … w1200 almappákba
@@ -29,18 +30,31 @@ export const photos = [
   { no: 1, cat: 'fuvarozas', file: 'anyagurites-billencs-teherautoval', title: 'Anyagürítés billencs teherautóval', alt: 'Billencs teherautó felemelt platóval üríti a rakományát' },
   { no: 30, cat: 'foldmunka', file: 'minikotro-kerti-munkateruleten', title: 'Minikotró a kerti munkaterületen', alt: 'Minikotró dolgozik egy térkővel burkolt udvar szélén' },
   { no: 18, cat: 'fuvarozas', file: 'epitoanyag-szallitasa-darus-teherautoval', title: 'Építőanyag a platón', alt: 'Raklapos építőanyaggal megrakott darus teherautó' },
+  { no: 44, cat: 'foldmunka', file: 'kiasott-medence-helye', title: 'Kiásott medence helye', alt: 'Kiásott, egyenletes aljú medencegödör egy családi ház kertjében' },
+  { no: 54, cat: 'foldmunka', file: 'zuzottko-leboritasa-szorgalmi-uthoz', title: 'Zúzottkő leborítása szorgalmi úthoz', alt: 'Billencs teherautó zúzottkövet borít le egy épülő szorgalmi úthoz, mellette minikotró' },
+  { no: 50, cat: 'foldmunka', file: 'fold-kupacba-rendezese-minikotroval', title: 'Föld kupacba rendezése', alt: 'Kubota minikotró a kitermelt földből rendezett kupac oldalán' },
+  { no: 51, cat: 'foldmunka', file: 'szorgalmi-ut-epitese-epulo-hazakhoz', title: 'Szorgalmi út épülő házakhoz', alt: 'Zúzottkővel leterített szorgalmi út épülő téglaházak között' },
+  { no: 45, cat: 'foldmunka', file: 'medenceasas-minikotroval', title: 'Medenceásás minikotróval', alt: 'Kubota minikotró medence gödrét ássa ki egy kertben', portrait: true },
+  { no: 47, cat: 'foldmunka', file: 'zuzottko-elteritese-minikotroval', title: 'Zúzottkő elterítése', alt: 'Kubota minikotró zúzottkövet terít el egy füves telken' },
   { no: 17, cat: 'daruzas', file: 'daruzas-epitkezesen', title: 'Daruzás építkezésen', alt: 'Darus teherautó rakományt emel le egy építkezésen' },
   { no: 21, cat: 'fuvarozas', file: 'megrakott-billencs-teherauto', title: 'Megrakott billencs teherautó', alt: 'Kővel megrakott billencs teherautó a munkaterületen' },
   { no: 22, cat: 'daruzas', file: 'darus-rakodas-a-helyszinen', title: 'Darus rakodás a helyszínen', alt: 'Darus-billencs teherautó markolóval faanyagot rakodik' },
   { no: 15, cat: 'foldmunka', file: 'foldmunka-a-kertben-minikotroval', title: 'Földmunka a kertben', alt: 'Kubota minikotró földmunkát végez egy kertben' },
   { no: 13, cat: 'daruzas', file: 'bobcat-es-billencs-teherauto-rakodas', title: 'Bobcat és billencs együtt dolgozik', alt: 'Bobcat rakodógép földet rak a billencs teherautóra' },
   { no: 38, cat: 'fuvarozas', file: 'zsaluzoanyag-szallitasa', title: 'Zsaluzóanyag szállítása', alt: 'Zsaluzóanyaggal megrakott darus teherautó' },
+  { no: 46, cat: 'foldmunka', file: 'medence-munkagodor-kiemelese', title: 'Medence munkagödrének kiemelése', alt: 'Minikotró dolgozik egy medence munkagödrében, kitermelt földkupacok között', person: true },
+  { no: 53, cat: 'foldmunka', file: 'szorgalmi-ut-tomoritese-hengerrel', title: 'Szorgalmi út tömörítése', alt: 'Kézi vezetésű henger és darus teherautó egy frissen épített szorgalmi út mellett' },
+  { no: 48, cat: 'foldmunka', file: 'nagyobb-terulet-elokeszitese', title: 'Nagyobb terület előkészítése', alt: 'Humuszolt, elegyengetett terület minikotróval és darus-billencs teherautóval' },
+  { no: 52, cat: 'foldmunka', file: 'elkeszult-szorgalmi-ut', title: 'Elkészült szorgalmi út', alt: 'Frissen elkészült, zúzottköves szorgalmi út egy építkezés mellett' },
   { no: 26, cat: 'foldmunka', file: 'tereprendezes-nagyobb-teruleten', title: 'Tereprendezés nagyobb területen', alt: 'Elegyengetett, tereprendezett nagyobb terület' },
   { no: 37, cat: 'daruzas', file: 'balak-rakodasa-bobcat-rakodogeppel', title: 'Bálák rakodása', alt: 'Bobcat rakodógép körbálákat rak teherautóra' },
   { no: 16, cat: 'fuvarozas', file: 'darus-billencs-teherauto-az-anyagtelepen', title: 'Darus-billencs az anyagtelepen', alt: 'Betonhálóval megrakott darus-billencs teherautó az építőanyag-telepen' },
   { no: 23, cat: 'foldmunka', file: 'foldmunka-szuk-helyen-minikotroval', title: 'Földmunka szűk helyen', alt: 'Minikotró dolgozik egy épület belsejében, szűk helyen' },
   { no: 6, cat: 'daruzas', file: 'rakodas-markolokanallal', title: 'Rakodás markolókanállal', alt: 'Darus teherautó markolókanállal köveket rakodik egy kertben' },
   { no: 3, cat: 'fuvarozas', file: 'kisebb-fuvar-billencs-kisteherautoval', title: 'Kisebb fuvar, billencs autóval', alt: 'Billencs kisteherautó ömlesztett anyagot borít le egy udvarban' },
+  { no: 55, cat: 'foldmunka', file: 'szorgalmi-ut-epitese-billencs-teherautoval', title: 'Szorgalmi út építése', alt: 'Billencs teherautó zúzottkövet terít egy szorgalmi út építésénél' },
+  { no: 43, cat: 'foldmunka', file: 'medence-foldmunkaja-minikotroval', title: 'Medence földmunkája', alt: 'Kubota minikotró egy kiásott medencegödör szélén, őszi kertben' },
+  { no: 49, cat: 'foldmunka', file: 'szorgalmi-ut-alapja-a-munkateruleten', title: 'Szorgalmi út a munkaterületen', alt: 'Darus-billencs teherautó a munkaterületen átvezető zúzottköves szorgalmi úton' },
   { no: 28, cat: 'foldmunka', file: 'teruletrendezes-munkagepekkel', title: 'Területrendezés munkagépekkel', alt: 'Minikotró és Bobcat rakodógép területrendezés közben' },
   { no: 29, cat: 'daruzas', file: 'agak-es-novenyi-anyag-rakodasa', title: 'Ágak és növényi anyag rakodása', alt: 'Ágakkal megrakott darus teherautó' },
   { no: 10, cat: 'fuvarozas', file: 'anyaglerakas-a-helyszinen', title: 'Anyaglerakás a helyszínen', alt: 'Billencs kisteherautó ömlesztett anyagot borít le egy ház udvarán' },
