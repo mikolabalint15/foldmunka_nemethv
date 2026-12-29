@@ -71,7 +71,7 @@ const listed = new Set(locs.map((loc) => new URL(loc).pathname));
 let linkCount = 0;
 let imageCount = 0;
 for (const file of htmlFiles) {
-  const rel = path.relative(dist, file);
+  const rel = path.relative(dist, file).split(path.sep).join('/'); // Windowson is / az elválasztó
   const html = await read(file);
   const isEmail = /^email-elonezet\/(koszono-level|ertesites)\//.test(rel);
 

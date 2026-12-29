@@ -4,8 +4,10 @@
 // A „Bontási munkák” szövege az ügyfél 2026. december 21-i Facebook-bejegyzését követi.
 // A kulcsszavak az árajánlat 4.6 pontjának javaslatát követik (földmunka, fuvarozás,
 // daruzás csoport). A „Ha Ön vállalja” csoport tételei (homok-, sóder-, termőföld-
-// szállítás, sitt elszállítása, gépszállítás) SZÁNDÉKOSAN nincsenek benne: csak az
-// ügyfél megerősítése után kerülhetnek fel.
+// szállítás, gépszállítás) SZÁNDÉKOSAN nincsenek benne: csak az ügyfél megerősítése
+// után kerülhetnek fel.
+// A sitt elszállítását az ügyfél megerősítette, de csak „törmelék” néven szerepelhet:
+// a „hulladék” szót NE használd, amíg nincs meg hozzá az engedélye.
 
 export const services = [
   {
@@ -47,19 +49,20 @@ export const services = [
     slug: 'fuvarozas',
     picto: 'billencs',
     name: 'Fuvarozás',
-    cardText: 'Építőanyag és ömlesztett áru szállítása billencs járművekkel: kisebb fuvarok 1,5 tonnáig, nagyobbak akár 7 tonnáig.',
-    tags: ['Billencs fuvar', 'Építőanyag', 'Ömlesztett áru'],
+    cardText: 'Építőanyag, ömlesztett áru és törmelék szállítása billencs járművekkel: kisebb fuvarok 1,5 tonnáig, nagyobbak akár 7 tonnáig.',
+    tags: ['Billencs fuvar', 'Építőanyag', 'Törmelék'],
     cardPhoto: 2,
     title: 'Fuvarozás, billencs fuvar – Tapolca | Németh Viktor E.V.',
-    description: 'Építőanyag és ömlesztett áru szállítása billencs teherautóval 7 tonnáig, kisebb fuvarok 1,5 tonnáig. Tapolca, Keszthely, Ajka, Veszprém és környéke.',
+    description: 'Építőanyag, ömlesztett áru és törmelék szállítása billencs teherautóval 7 tonnáig, kisebb fuvarok 1,5 tonnáig. Tapolca, Keszthely, Ajka, Veszprém és környéke.',
     h1: 'Fuvarozás és billencs fuvar',
     h1Accent: 'Tapolcán és környékén',
-    lead: 'Építőanyag és ömlesztett áru szállítása billencs járművekkel, akár 7 tonnáig. A rakományhoz illő autóval érkezünk.',
+    lead: 'Építőanyag, ömlesztett áru és törmelék szállítása billencs járművekkel, akár 7 tonnáig. A rakományhoz illő autóval érkezünk.',
     heroPhoto: 21,
     offerTitle: 'Milyen fuvart vállalunk?',
     offers: [
       { name: 'Billencs fuvar', text: 'Ömlesztett anyag szállítása és leborítása a megbeszélt helyre.' },
       { name: 'Építőanyag-szállítás', text: 'Raklapos építőanyag, zsaluzóanyag és faanyag szállítása az építkezésre.' },
+      { name: 'Törmelékszállítás', text: 'Építési és bontási törmelék elszállítása billencs járművel. A rakodást is vállaljuk.' },
       { name: 'Darus fuvar', text: 'A darus teherautó a rakományt fel is rakja, le is rakja, így a helyszínen nincs szükség külön rakodógépre.' },
       { name: 'Kisebb fuvarok', text: 'Kisebb mennyiségekhez a 3,5 tonnás billencs kisteherautó jár: 1,5 tonnáig szállít.' },
     ],
@@ -123,6 +126,7 @@ export const services = [
       { name: 'Köves felületek', text: 'Köves felületek felvésése, ahol a kotrókanál már nem boldogul.' },
       { name: 'Épületbontás', text: 'Épületek bontása, előzetes egyeztetés alapján.' },
       { name: 'Egyéb szilárd burkolat', text: 'Minden más szilárd burkolatú felület és tárgy felszámolása.' },
+      { name: 'Törmelék elszállítása', text: 'A bontás után keletkezett törmeléket felrakjuk és el is szállítjuk.' },
     ],
     machines: ['kubota-kx101'],
     machinesText: 'A bontókalapácsot (törőfejet) a minikotró gémjére szereljük a kanál helyére.',

@@ -2,7 +2,7 @@
 import { site, allTowns } from '../../site.config.mjs';
 import { html, esc, huList } from '../lib/html.mjs';
 import { icon, facebookIcon, picto } from '../lib/icons.mjs';
-import { photos, categories, photoByNo } from '../data/photos.mjs';
+import { photos, categories, photoByNo, isPublishable } from '../data/photos.mjs';
 import { machines } from '../data/machines.mjs';
 import { services, serviceUrl } from '../data/services.mjs';
 
@@ -16,7 +16,7 @@ const FULL = 1800;
 export const PHOTO_STEPS = [420, 640, 880, 1200, FULL];
 
 /** A közzétehető fotók (a személyt mutatók csak hozzájárulással). */
-export const visiblePhotos = photos.filter((p) => site.photos.showPersonPhotos || !p.person);
+export const visiblePhotos = photos.filter(isPublishable);
 
 export const photoUrl = (p, long = FULL) => (long === FULL ? `${DIR}/${p.file}.webp` : `${DIR}/w${long}/${p.file}.webp`);
 export const photoDims = (p, long = FULL) => {

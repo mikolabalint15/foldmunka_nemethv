@@ -6,7 +6,9 @@
 //            változatokat a tools/make-images.mjs készíti a w420 … w1200 almappákba
 //   portrait: álló kép (1350×1800), egyébként fekvő (1800×1350)
 //   person:  felismerhető személy látszik rajta – csak hozzájárulással tehető közzé
-//            (lásd site.config.mjs → photos.showPersonPhotos)
+//            (lásd site.config.mjs → photos.personPhotosAllowed)
+
+import { site } from '../../site.config.mjs';
 
 export const categories = {
   foldmunka: 'Földmunka',
@@ -59,5 +61,8 @@ export const photos = [
   { no: 8, cat: 'daruzas', file: 'faanyag-rakodasa-daruval', title: 'Faanyag rakodása daruval', alt: 'Darus teherautó faanyagot emel le a platóról', portrait: true, person: true },
   { no: 19, cat: 'foldmunka', file: 'foldkiemeles-epulet-mellett', title: 'Földkiemelés épület mellett', alt: 'Minikotró földet emel ki egy ház mellett', portrait: true, person: true },
 ];
+
+/** Kikerülhet-e a fotó? Személyt mutató kép csak engedéllyel. */
+export const isPublishable = (p) => !p.person || site.photos.personPhotosAllowed.includes(p.no);
 
 export const photoByNo = (no) => photos.find((p) => p.no === no);

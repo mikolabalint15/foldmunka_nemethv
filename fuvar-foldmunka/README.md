@@ -74,8 +74,8 @@ A lépcsők listája két helyen szerepel, együtt kell módosítani őket:
 `tools/make-images.mjs` (`STEPS`) és `src/layout/parts.mjs` (`PHOTO_STEPS`).
 
 Ha a képen **felismerhető személy** van, jelöld `person: true`-val: ezek csak akkor
-jelennek meg, ha a `site.config.mjs`-ben `photos.showPersonPhotos: true`
-(vagyis megvan az érintett hozzájárulása).
+jelennek meg, ha a sorszámuk szerepel a `site.config.mjs` `photos.personPhotosAllowed`
+listájában (vagyis megvan az érintett hozzájárulása).
 
 ## Előnézeti és éles változat
 
@@ -113,6 +113,7 @@ Workers & Pages → Create → Pages → Connect to Git:
 | Beállítás | Érték |
 | --- | --- |
 | Framework preset | None |
+| Root directory | `fuvar-foldmunka` (a tárolóban ebben az almappában van az oldal) |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 
@@ -123,7 +124,7 @@ Settings → Variables and Secrets:
 | `SITE_ENV` | Production | `production` (ettől lesz éles a build) |
 | `RESEND_API_KEY` | Production | a Resend kulcsa – **Encrypt** (titkosként) |
 | `EMAIL_DRY_RUN` | Preview | `1` (az előnézeti telepítések ne küldjenek levelet) |
-| `MAIL_TO` | nem kötelező | ha az értesítés más címre menjen, mint ami a configban van |
+| `MAIL_TO` | nem kötelező | ha az értesítés más címre menjen, mint ami a configban van (próbaidőre a saját címed; utána töröld, és telepítsd újra az oldalt) |
 | `MAIL_FROM` | nem kötelező | ha a feladó eltér a `Név <info@domain>` alaptól |
 
 A `functions/` mappát a Pages magától felismeri; a `dist/_routes.json` miatt a függvény
@@ -198,12 +199,8 @@ az `/api/ajanlatkeres` útvonalra, vagy Turnstile hozzáadása az űrlaphoz.
 
 A `site.config.mjs` jelzi, a build végén is megjelennek:
 
-1. a végleges domain és a jogi adatok (név, cím, nyilvántartási szám, adószám);
-2. a településlista jóváhagyása;
-3. a négy, személyt is mutató fotó (05., 08., 14., 19.) közzétehető-e;
-4. szállít-e építési-bontási hulladékot (az Adatkezelési tájékoztató egy pontja múlik rajta);
-5. van-e alkalmazott/alvállalkozó, aki ügyféladatot lát; ki a könyvelő, mi a számlázóprogram;
-6. van-e közúti árufuvarozói engedély (ha igen, az Impresszumba kell a száma).
+1. megvan-e a hulladékszállítási engedély – addig az oldalon csak „törmelék” szerepelhet;
+2. ki a könyvelő, mi a számlázóprogram (nem kötelező).
 
 A jogi szövegek az árajánlat 6–7. fejezetét követik; egyedi ügyvédi tanácsadást nem
 helyettesítenek.

@@ -11,8 +11,8 @@
 
 export const site = {
   // --- Domain ---------------------------------------------------------------
-  domain: 'nemethfoldmunka.hu', // IDEIGLENES példa az árajánlatból – a megvásárolt domainre cserélendő
-  domainFinal: false, // állítsd true-ra, ha a fenti már a végleges domain
+  domain: 'nemethviktorfoldmunka.hu',
+  domainFinal: true, // a fenti a végleges domain
 
   // --- A vállalkozás ----------------------------------------------------------
   name: 'Németh Viktor E.V.',
@@ -28,42 +28,46 @@ export const site = {
   facebook: 'https://www.facebook.com/profile.php?id=61587512997068',
 
   // --- Szolgáltatási terület ---------------------------------------------------
-  // A településlista az árajánlat 4.6 pontjának javaslata – az ügyfél jóváhagyására vár.
-  areaConfirmed: false,
+  // A településlistát az ügyfél 2026 decemberében jóváhagyta (Révfülöppel és Szigligettel).
+  areaConfirmed: true,
   counties: [
-    { name: 'Veszprém megye', towns: ['Tapolca', 'Sümeg', 'Badacsonytomaj', 'Ajka', 'Veszprém'] },
+    { name: 'Veszprém megye', towns: ['Tapolca', 'Sümeg', 'Badacsonytomaj', 'Révfülöp', 'Szigliget', 'Ajka', 'Veszprém'] },
     { name: 'Zala megye', towns: ['Keszthely', 'Hévíz'] },
     { name: 'Somogy megye', towns: ['Marcali'] },
   ],
 
   // --- Fotók -----------------------------------------------------------------
   photos: {
-    // Négy fotón (05., 08., 14., 19.) felismerhető személy látszik. Amíg az
-    // érintettek hozzájárulása nincs meg, ezek nem kerülnek ki az oldalra.
-    showPersonPhotos: false,
+    // Négy fotón (05., 08., 14., 19.) személy látszik. Csak az itt felsorolt sorszámúak
+    // jelennek meg; a többi a kész oldalba (dist/) sem kerül bele.
+    // Az ügyfél válasza: 08., 14., 19. kikerülhet, a 05. NEM.
+    personPhotosAllowed: [8, 14, 19],
   },
 
   // --- Jogi adatok (Impresszum + Adatkezelési tájékoztató) ----------------------
   // Az árajánlat 7. fejezete szerint az ügyfél adja meg.
   legal: {
-    registeredName: '', // a nyilvántartás szerinti pontos név, pl. „Németh Viktor e.v.”
-    postalCode: '', // a székhely irányítószáma
-    street: '', // a székhely utca, házszám
-    registrationNumber: '', // egyéni vállalkozói nyilvántartási szám
-    taxNumber: '', // adószám
+    registeredName: 'Németh Viktor Tamás e.v.', // a nyilvántartás szerinti pontos név, pl. „Németh Viktor e.v.”
+    postalCode: '8297', // a székhely irányítószáma
+    street: 'Bán Sándor u. 8.', // a székhely utca, házszám
+    registrationNumber: '60479130', // egyéni vállalkozói nyilvántartási szám
+    taxNumber: '91095596-1-39', // adószám
     // Közúti árufuvarozói engedély – ha van (3,5 t feletti járművel, díj ellenében
     // végzett fuvarozáshoz kell). Ha nincs, mindkettő maradjon üres.
-    licenceNumber: '',
-    licenceAuthority: '',
-    effectiveDate: '', // a jogi oldalak hatálybalépése = az élesítés napja, pl. '2027-01-15'
+    licenceNumber: 'AF-19-002780/1/2025',
+    licenceAuthority: 'Veszprém Megyei Kormányhivatal',
+    effectiveDate: '2026-12-30', // a jogi oldalak hatálybalépése = az élesítés napja, pl. '2027-01-15'
   },
 
   // --- Az Adatkezelési tájékoztató kérdései (árajánlat 6. fejezet) ---------------
   // null = az ügyfél még nem válaszolt; a tájékoztató addig az óvatosabb szöveget használja.
   privacy: {
     quoteRetention: '1 évig', // meddig őrzi az ajánlatkérők adatait, ha nem lett megrendelés
-    wasteTransport: null, // szállít-e építési-bontási hulladékot? true / false
-    staffAccess: null, // van-e alkalmazott vagy alvállalkozó, aki hozzáfér az ügyféladatokhoz?
+    // Az építési-bontási hulladékra vonatkozó pont. Az ügyfél kérésére az oldalon csak
+    // „törmelék” szerepelhet, mert a hulladékszállítási engedélye még nincs meg.
+    // Ha megvan az engedély: true.
+    wasteTransport: false,
+    staffAccess: false, // van-e alkalmazott vagy alvállalkozó, aki hozzáfér az ügyféladatokhoz?
     accountant: '', // a könyvelő neve (elhagyható – akkor csak „könyvelő” szerepel)
     invoicingProvider: '', // a számlázóprogram üzemeltetője (elhagyható)
     messagingApps: ['Facebook Messenger'], // a telefonon és e-mailen túli csatornák
@@ -107,8 +111,7 @@ export function missingForLaunch() {
 export function openQuestions() {
   const q = [];
   if (!site.areaConfirmed) q.push('a települések listájának jóváhagyása (areaConfirmed)');
-  if (!site.photos.showPersonPhotos) q.push('a 4 személyt mutató fotó (05., 08., 14., 19.) most rejtve van – hozzájárulás esetén photos.showPersonPhotos: true');
-  if (site.privacy.wasteTransport === null) q.push('szállít-e építési-bontási hulladékot? (privacy.wasteTransport)');
+  if (!site.privacy.wasteTransport) q.push('megvan-e már a hulladékszállítási engedély? Ha igen: privacy.wasteTransport: true');
   if (site.privacy.staffAccess === null) q.push('van-e alkalmazott/alvállalkozó, aki ügyféladatot lát? (privacy.staffAccess)');
   if (!site.legal.licenceNumber) q.push('van-e közúti árufuvarozói engedély? Ha igen, a száma és a kiadó hatóság az Impresszumba kell (legal.licenceNumber)');
   return q;

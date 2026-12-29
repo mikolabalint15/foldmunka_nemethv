@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { site, siteUrl, missingForLaunch, openQuestions } from '../site.config.mjs';
 import { INLINE_BOOT } from '../src/layout/base.mjs';
 import { iconSvg } from '../src/lib/icons.mjs';
+import { photos, isPublishable } from '../src/data/photos.mjs';
 import { services, serviceUrl } from '../src/data/services.mjs';
 import { homePage } from '../src/pages/home.mjs';
 import { servicePage } from '../src/pages/service.mjs';
@@ -45,7 +46,9 @@ const write = async (rel, data) => {
 // --- 1) Tiszta dist + a public/ mappa átmásolása ---------------------------------
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
-await cp(path.join(root, 'public'), dist, { recursive: true, filter: (src) => !src.endsWith('.DS_Store') });
+// A közzé nem tehető fotók fájljai se kerüljenek ki (a címük kitalálható lenne).
+const hidden = new Set(photos.filter((p) => !isPublishable(p)).map((p) => `${p.file}.webp`));
+await cp(path.join(root, 'public'), dist, { recursive: true, filter: (src) => !src.endsWith('.DS_Store') && !hidden.has(path.basename(src)) });
 
 // --- 2) Stíluslap és szkript: összefűzés, tömörítés, tartalom szerinti fájlnév ------
 // A fájlnévben lévő lenyomat miatt a böngésző korlátlan ideig tárolhatja őket:
