@@ -69,16 +69,18 @@
 .hero-media img {
   animation: hero-zoom 2.2s var(--ease-out) both;
 }
-/* Görgetéskor a nyitókép lassabban mozdul, mint a lap (ahol a böngésző támogatja) */
+/* Görgetéskor a nyitókép lassabban mozdul, mint a lap (ahol a böngésző támogatja, és csak gépen) */
 @supports (animation-timeline: scroll()) {
-  .hero-media img {
-    animation:
-      hero-zoom 2.2s var(--ease-out) both,
-      hero-drift linear both;
-    animation-timeline: auto, scroll(root block);
-    animation-range:
-      normal,
-      0 100vh;
+  @media (hover: hover) and (pointer: fine) {
+    .hero-media img {
+      animation:
+        hero-zoom 2.2s var(--ease-out) both,
+        hero-drift linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range:
+        normal,
+        0 100vh;
+    }
   }
 }
 

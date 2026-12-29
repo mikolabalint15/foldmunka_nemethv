@@ -42,25 +42,28 @@
   height: var(--bar-h);
   margin-inline: auto;
 }
-/* Olvasási folyamatjelző a fejléc alján (ahol a böngésző támogatja) */
+/* Olvasási folyamatjelző a fejléc alján (ahol a böngésző támogatja).
+   Csak egérrel használt gépen: iPhone-on (Safari) görgetéskor ugrált a csík. */
 .header-progress {
   display: none;
 }
 @supports (animation-timeline: scroll()) {
-  .header-progress {
-    display: block;
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: var(--yellow);
-    transform: scaleX(0);
-    transform-origin: left;
-    animation: progress linear both;
-    animation-timeline: scroll(root block);
-    pointer-events: none;
-  }
-  .nav-open .header-progress {
-    display: none;
+  @media (hover: hover) and (pointer: fine) {
+    .header-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+    .nav-open .header-progress {
+      display: none;
+    }
   }
 }
 @keyframes progress {
